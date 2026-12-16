@@ -162,6 +162,21 @@ export default function Home() {
       src: "/smiledentalban.png",
       location: "",
     },
+    {
+      name: "Careflex Physiotherapy",
+      src: "/Careflex.jpeg",
+      location: "Bangalore",
+    },
+    {
+      name: "Sri Ramana Dental Care",
+      src: "/SriRamanaDentalCare.jpeg",
+      location: "Bangalore",
+    },
+    {
+      name: "Neuraa Intelligent Systems",
+      src: "/NeuraaAI.jpeg",
+      location: "Bangalore",
+    },
   ];
 
   return (
