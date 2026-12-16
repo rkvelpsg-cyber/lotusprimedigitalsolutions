@@ -2,7 +2,7 @@
 
 The current device artwork is an illustrative concept, not a product photograph or a genuine try-on result. Replace it with approved, owned assets after review. Categories are presented as compatibility enquiries until confirmed. The comparison and video sections are intentionally hidden until real, approved assets are available.
 
-The product-page hero uses the supplied `public/Lotus Fashion AI virtual try-on showcase.png`, the e-commerce card uses `public/Emerald saree virtual try-on.png`, the tablet card uses `public/AI sari try-on tablet demo.png`, the non-touch card uses `public/Lotus Fashion AI saree try-on kiosk.png`, and the touchscreen card, homepage carousel and AI Solutions feature use `public/Lotus Fashion AI touchscreen try-on.png`.
+The product-page hero uses the supplied `public/Lotus Fashion AI virtual try-on showcase.png`, the e-commerce card uses `public/Emerald saree virtual try-on.png`, the tablet card uses `public/AI sari try-on tablet demo.png`, the non-touch card uses `public/Lotus Fashion AI saree try-on kiosk.png`, and the touchscreen card, homepage carousel, homepage feature and AI Solutions feature use `public/Lotus Fashion AI touchscreen try-on.png`. These and the category images are served as pre-sized JPEG copies from `public/images/lotus-fashion-ai/optimized/` without runtime image optimization, which times out on the production host. Regenerate the copies when replacing their source images.
 
 All fashion categories use supplied images configured in `src/app/data/lotusFashionAI.ts`.
 
@@ -22,4 +22,4 @@ Place assets under `public/images/lotus-fashion-ai/` and update `src/app/data/lo
 
 Obtain consent for identifiable people and their photographs. Do not represent illustrations or unrelated stock photography as actual AI results.
 
-The comparison and video sections are enabled during a build when their complete asset sets are present. Rebuild after adding approved files.
+The comparison and video sections are enabled during a build when their complete asset sets are present. Comparison images are served directly, so size and compress them before adding them. Rebuild after adding approved files.

@@ -15,7 +15,7 @@ export function FashionProductFeature({ compact = false, ecommerce = false, touc
     <section className="bg-[#f4f9f7] py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div>
-          <Image src={touchscreen ? fashionAssets.touchscreenShowcase : fashionAssets.illustration} alt={touchscreen ? "Illustrative touchscreen saree virtual try-on standee" : "Illustrative concept of virtual try-on devices"} width={touchscreen ? 1448 : 1000} height={touchscreen ? 1086 : 760} className="w-full rounded-3xl" />
+          <Image src={touchscreen ? fashionAssets.touchscreenShowcase : fashionAssets.illustration} alt={touchscreen ? "Illustrative touchscreen saree virtual try-on standee" : "Illustrative concept of virtual try-on devices"} width={touchscreen ? 1448 : 1000} height={touchscreen ? 1086 : 760} unoptimized className="w-full rounded-3xl" />
           <p className="mt-2 text-xs text-slate-500">Illustrative concept, not a product photograph.</p>
         </div>
         <div>
