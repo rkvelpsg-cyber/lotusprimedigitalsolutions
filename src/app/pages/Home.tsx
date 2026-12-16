@@ -212,7 +212,7 @@ export default function Home() {
         </div>
       </section>
 
-      <FashionProductFeature />
+      <FashionProductFeature touchscreen />
 
       {/* Industries Section */}
       <section className="py-20 bg-white">
