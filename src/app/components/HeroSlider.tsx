@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { fashionAssets } from "../data/lotusFashionAI";
 
 interface Slide {
   image: string;
@@ -14,6 +15,13 @@ interface Slide {
 }
 
 const slides: Slide[] = [
+  {
+    image: fashionAssets.touchscreenShowcase,
+    title: "The Future of Fashion Retail Is Here",
+    subtitle: "AI-POWERED FASHION TECHNOLOGY",
+    description: "Transform your showroom and online store with AI-powered virtual try-on technology. Let your customers experience different outfits virtually before making a purchase.",
+    ctaLink: "/lotus-fashion-ai",
+  },
   {
     image:
       "https://images.unsplash.com/photo-1593720213681-e9a8778330a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=2400",
@@ -109,19 +117,21 @@ const slides: Slide[] = [
 export function HeroSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (reduceMotion) return;
     const timer = setInterval(() => {
       setDirection(1);
       setCurrentIndex((prevIndex) => (prevIndex + 1) % slides.length);
     }, 5000); // Auto-advance every 5 seconds
 
     return () => clearInterval(timer);
-  }, []);
+  }, [reduceMotion]);
 
   const slideVariants = {
     enter: (direction: number) => ({
-      x: direction > 0 ? 1000 : -1000,
+      x: reduceMotion ? 0 : direction > 0 ? 1000 : -1000,
       opacity: 0,
     }),
     center: {
@@ -131,7 +141,7 @@ export function HeroSlider() {
     },
     exit: (direction: number) => ({
       zIndex: 0,
-      x: direction < 0 ? 1000 : -1000,
+      x: reduceMotion ? 0 : direction < 0 ? 1000 : -1000,
       opacity: 0,
     }),
   };
@@ -218,6 +228,7 @@ export function HeroSlider() {
                   {slides[currentIndex].title}
                 </motion.h1>
 
+                {currentIndex === 0 && <p className="mb-3 text-xl font-semibold text-teal-200 sm:text-2xl">Lotus Fashion AI</p>}
                 <motion.p
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -227,6 +238,7 @@ export function HeroSlider() {
                   {slides[currentIndex].description}
                 </motion.p>
 
+                {currentIndex === 0 && <p className="mb-5 text-sm text-white/90">E-Commerce Integration · Tablet-Based Virtual Try-On · Non-Touch AI Standee · Interactive Touchscreen Standee</p>}
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -240,16 +252,17 @@ export function HeroSlider() {
                     }
                     className="inline-flex items-center justify-center bg-white text-[#0B3C5D] px-8 py-4 rounded-full hover:shadow-2xl transition-all duration-300 group"
                   >
-                    Learn More
+                    {currentIndex === 0 ? "Explore Lotus Fashion AI" : "Learn More"}
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                   <Link
-                    href="/contact"
+                    href={currentIndex === 0 ? "/lotus-fashion-ai#enquiry" : "/contact"}
                     className="inline-flex items-center justify-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-full hover:bg-white hover:text-[#0B3C5D] transition-all duration-300"
                   >
-                    Get a Quote
+                    {currentIndex === 0 ? "Book a Free Demo" : "Get a Quote"}
                   </Link>
                 </motion.div>
+                {currentIndex === 0 && <p className="mt-3 text-xs text-white/80">Illustrative concept; actual product may differ.</p>}
               </div>
             </div>
           </div>
@@ -281,10 +294,10 @@ export function HeroSlider() {
               setDirection(index > currentIndex ? 1 : -1);
               setCurrentIndex(index);
             }}
-            className={`h-1 rounded-full transition-all duration-300 ${
+            className={`h-3 sm:h-1 rounded-full transition-all duration-300 ${
               index === currentIndex
-                ? "bg-white w-12"
-                : "bg-white/40 hover:bg-white/60 w-8"
+                ? "bg-white w-6 sm:w-12"
+                : "bg-white/40 hover:bg-white/60 w-3 sm:w-8"
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />

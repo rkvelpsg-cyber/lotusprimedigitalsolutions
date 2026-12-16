@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration of virtual fashion shopping devices</title>
+  <desc id="desc">Conceptual standee, tablet and laptop displaying stylised garment previews.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d8eee9"/><stop offset="1" stop-color="#f8eee5"/></linearGradient>
+    <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#dcebe5"/><stop offset="1" stop-color="#a7d4ca"/></linearGradient>
+  </defs>
+  <rect width="1000" height="760" rx="40" fill="url(#bg)"/>
+  <circle cx="760" cy="155" r="115" fill="#fff" opacity=".35"/>
+  <path d="M0 595Q500 515 1000 595V760H0Z" fill="#c6d9d4"/>
+  <ellipse cx="517" cy="641" rx="340" ry="40" fill="#628b85" opacity=".18"/>
+  <rect x="385" y="75" width="248" height="500" rx="24" fill="#142d37"/>
+  <circle cx="509" cy="91" r="4" fill="#77aaa0"/>
+  <rect x="399" y="108" width="220" height="446" rx="8" fill="url(#screen)"/>
+  <circle cx="509" cy="222" r="37" fill="#b87961"/>
+  <path d="M473 217q3-58 38-58 40 4 38 59-12-27-33-29-24 0-43 28" fill="#26353b"/>
+  <path d="M473 270q36-29 72 0l44 159-30 10-12-58 8 109H464l8-109-12 58-30-10Z" fill="#b1535c"/>
+  <path d="M480 277q62 48 69 143l-9 68h-25q5-101-35-211" fill="#e2aa89"/>
+  <path d="M478 288q43 47 53 130" fill="none" stroke="#f6d4a0" stroke-width="5"/>
+  <rect x="462" y="575" width="95" height="63" rx="3" fill="#243c44"/>
+  <rect x="417" y="632" width="185" height="13" rx="6" fill="#142d37"/>
+  <rect x="166" y="344" width="243" height="191" rx="16" fill="#253b43"/>
+  <rect x="177" y="356" width="221" height="164" rx="7" fill="#f3f5ef"/>
+  <rect x="190" y="370" width="84" height="136" rx="4" fill="#c8e0d7"/>
+  <path d="M215 410l17-10 18 10 11 67h-58Z" fill="#b1535c"/>
+  <circle cx="232" cy="391" r="10" fill="#b87961"/>
+  <rect x="286" y="381" width="95" height="8" rx="4" fill="#9bb9b0"/>
+  <rect x="286" y="402" width="70" height="6" rx="3" fill="#c5d6d1"/>
+  <rect x="286" y="448" width="90" height="25" rx="12" fill="#1b8c7b"/>
+  <path d="M145 535h285l22 21H122Z" fill="#455b61"/>
+  <rect x="653" y="347" width="168" height="235" rx="17" fill="#253b43" transform="rotate(7 737 465)"/>
+  <rect x="666" y="360" width="142" height="206" rx="7" fill="#e8f0e9" transform="rotate(7 737 465)"/>
+  <circle cx="737" cy="420" r="19" fill="#b87961"/>
+  <path d="M711 451q26-16 52 0l22 79h-96Z" fill="#418b80"/>
+  <rect x="665" y="591" width="160" height="28" rx="14" fill="#fff" opacity=".8"/>
+  <text x="745" y="610" text-anchor="middle" fill="#315b57" font-family="sans-serif" font-size="12">ILLUSTRATIVE CONCEPT</text>
+</svg>

@@ -29,6 +29,7 @@ import { ServiceCard } from "../components/ServiceCard";
 import { IndustryCard } from "../components/IndustryCard";
 import { StatsCounter } from "../components/StatsCounter";
 import { HeroSlider } from "../components/HeroSlider";
+import { FashionProductFeature } from "../components/FashionProductFeature";
 
 export default function Home() {
   const services = [
@@ -182,7 +183,7 @@ export default function Home() {
   return (
     <div className="pt-36">
       {/* Hero Section - Full Width Slider */}
-      <section className="relative h-screen min-h-[600px] max-h-[900px]">
+      <section className="relative h-screen min-h-[800px] max-h-[900px] sm:min-h-[600px]">
         <HeroSlider />
       </section>
 
@@ -210,6 +211,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FashionProductFeature />
 
       {/* Industries Section */}
       <section className="py-20 bg-white">

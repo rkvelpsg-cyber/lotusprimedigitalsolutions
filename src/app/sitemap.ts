@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const baseUrl = "https://www.lotusprimedigitalsolutions.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const paths = [
     "",
     "/about",
     "/contact",
@@ -17,10 +17,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/crm-solutions",
     "/services/ecommerce-development",
     "/services/digital-transformation",
-  ].map((path) => ({
+  ];
+  return [...paths.map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
-    changeFrequency: "monthly",
+    changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : 0.8,
-  }));
+  })), {
+    url: "https://lotusprimedigitalsolutions.com/lotus-fashion-ai",
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }];
 }

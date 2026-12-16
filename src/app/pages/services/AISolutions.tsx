@@ -2,10 +2,11 @@
 
 import { Brain } from "lucide-react";
 import { ServicePageTemplate } from "../../components/ServicePageTemplate";
+import { FashionProductFeature } from "../../components/FashionProductFeature";
 
 export default function AISolutions() {
   return (
-    <ServicePageTemplate
+    <><ServicePageTemplate
       icon={Brain}
       title="AI Solutions"
       description="Harness the power of artificial intelligence to automate processes, gain insights, and make data-driven decisions. Transform your business with intelligent AI solutions."
@@ -92,6 +93,6 @@ export default function AISolutions() {
       ]}
       gradientFrom="from-[#5B21B6]"
       gradientTo="to-[#7C3AED]"
-    />
+    /><FashionProductFeature compact touchscreen /></>
   );
 }

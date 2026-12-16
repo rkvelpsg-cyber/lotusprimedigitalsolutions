@@ -267,6 +267,7 @@ export default function Contact() {
                       <option value="">Select a service</option>
                       <option value="website">Website Development</option>
                       <option value="ai">AI Solutions</option>
+                      <option value="Lotus Fashion AI">Lotus Fashion AI</option>
                       <option value="mobile">Mobile App Development</option>
                       <option value="automation">Office Automation</option>
                       <option value="marketing">Digital Marketing</option>

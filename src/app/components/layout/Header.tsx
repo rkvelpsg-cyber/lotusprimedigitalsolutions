@@ -4,13 +4,23 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
+import { fashionNav } from "../../data/lotusFashionAI";
 const LOGO_SRC = "/LP%20Logo%20Vector.svg";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("");
   const pathname = usePathname();
+
+  useEffect(() => {
+    const updateHash = () => setActiveHash(window.location.hash);
+    updateHash();
+    window.addEventListener("hashchange", updateHash);
+    return () => window.removeEventListener("hashchange", updateHash);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +33,7 @@ export function Header() {
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setIsServicesOpen(false);
+    setIsProductsOpen(false);
   }, [pathname]);
 
   const services = [
@@ -63,7 +74,7 @@ export function Header() {
             />
           </Link>
 
-          <nav className="hidden lg:flex items-center space-x-2">
+          <nav className="hidden xl:flex items-center space-x-1" aria-label="Main navigation">
             <Link
               href="/"
               className="text-[#0B3C5D] hover:text-white hover:bg-gradient-to-r hover:from-slate-600 hover:via-[#1ABC9C] hover:to-purple-600 px-4 py-2 rounded-full transition-all duration-300 font-medium"
@@ -93,6 +104,15 @@ export function Header() {
               </div>
             </div>
 
+            <div className="relative" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsProductsOpen(false); }} onKeyDown={(event) => { if (event.key === "Escape") setIsProductsOpen(false); }}>
+              <button type="button" aria-expanded={isProductsOpen} aria-controls="desktop-ai-products" onClick={() => setIsProductsOpen((open) => !open)} className={`flex items-center rounded-full px-3 py-2 font-medium transition-colors hover:bg-teal-50 ${pathname === "/lotus-fashion-ai" ? "text-teal-700" : "text-[#0B3C5D]"}`}>
+                AI Products <ChevronDown className="ml-1 h-4 w-4" />
+              </button>
+              {isProductsOpen && <div id="desktop-ai-products" className="absolute left-0 top-full w-72 rounded-lg bg-white py-2 shadow-xl">
+                {fashionNav.map((item) => { const hash = item.href.split("#")[1]; const active = pathname === "/lotus-fashion-ai" && (hash ? activeHash === `#${hash}` : !activeHash); return <Link key={item.href} href={item.href} aria-current={active ? "location" : undefined} onClick={() => { setActiveHash(hash ? `#${hash}` : ""); setIsProductsOpen(false); }} className={`block px-4 py-2 text-sm hover:bg-teal-50 focus:bg-teal-50 ${active ? "font-bold text-teal-700" : "text-[#0B3C5D]"}`}>{item.name}</Link>; })}
+              </div>}
+            </div>
+
             <Link
               href="/about"
               className="text-[#0B3C5D] hover:text-white hover:bg-gradient-to-r hover:from-slate-600 hover:via-[#1ABC9C] hover:to-purple-600 px-4 py-2 rounded-full transition-all duration-300 font-medium"
@@ -114,7 +134,7 @@ export function Header() {
               Get a Quote
             </Link>
 
-            <div className="flex items-center space-x-2 ml-6 pl-6 border-l border-gray-200">
+            <div className="flex items-center space-x-2 ml-2 pl-3 border-l border-gray-200">
               <Link
                 href="/crm"
                 className="px-4 py-2 bg-[#1ABC9C]/10 text-[#1ABC9C] rounded-lg font-medium hover:bg-gradient-to-r hover:from-[#1ABC9C] hover:to-[#0FB58A] hover:text-white hover:shadow-lg hover:shadow-[#1ABC9C]/50 hover:scale-105 transition-all duration-300"
@@ -131,8 +151,11 @@ export function Header() {
           </nav>
 
           <button
-            className="lg:hidden text-[#0B3C5D]"
+            className="xl:hidden text-[#0B3C5D]"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {isMobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -144,8 +167,8 @@ export function Header() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-gray-200">
-          <nav className="px-4 py-4 space-y-2">
+        <div id="mobile-navigation" className="xl:hidden max-h-[calc(100dvh-7rem)] overflow-y-auto bg-white border-t border-gray-200">
+          <nav className="px-4 py-4 space-y-2" aria-label="Mobile navigation">
             <Link
               href="/"
               className="block px-3 py-2 rounded-lg text-[#0B3C5D] hover:text-white hover:bg-gradient-to-r hover:from-slate-600 hover:via-[#1ABC9C] hover:to-purple-600 transition-all duration-300 font-medium"
@@ -180,6 +203,13 @@ export function Header() {
                   ))}
                 </div>
               )}
+            </div>
+
+            <div>
+              <button type="button" onClick={() => setIsProductsOpen(!isProductsOpen)} aria-expanded={isProductsOpen} aria-controls="mobile-ai-products" className="flex w-full items-center justify-between rounded-lg px-3 py-2 font-medium text-[#0B3C5D] hover:bg-teal-50">
+                AI Products <ChevronDown className={`h-4 w-4 transition-transform ${isProductsOpen ? "rotate-180" : ""}`} />
+              </button>
+              {isProductsOpen && <div id="mobile-ai-products" className="mt-2 space-y-2 pl-4">{fashionNav.map((item) => { const hash = item.href.split("#")[1]; const active = pathname === "/lotus-fashion-ai" && (hash ? activeHash === `#${hash}` : !activeHash); return <Link key={item.href} href={item.href} aria-current={active ? "location" : undefined} onClick={() => { setActiveHash(hash ? `#${hash}` : ""); setIsMobileMenuOpen(false); setIsProductsOpen(false); }} className={`block py-1 text-sm hover:text-teal-700 ${active ? "font-bold text-teal-700" : "text-[#0B3C5D]"}`}>{item.name}</Link>; })}</div>}
             </div>
 
             <Link

@@ -2,10 +2,11 @@
 
 import { ShoppingCart } from "lucide-react";
 import { ServicePageTemplate } from "../../components/ServicePageTemplate";
+import { FashionProductFeature } from "../../components/FashionProductFeature";
 
 export default function ECommerceDevelopment() {
   return (
-    <ServicePageTemplate
+    <><ServicePageTemplate
       icon={ShoppingCart}
       title="E-Commerce Development"
       description="Build powerful online stores that convert visitors into customers. Full-featured e-commerce solutions with secure payments, inventory management, and more."
@@ -87,6 +88,6 @@ export default function ECommerceDevelopment() {
       ]}
       gradientFrom="from-[#059669]"
       gradientTo="to-[#10B981]"
-    />
+    /><FashionProductFeature ecommerce /></>
   );
 }

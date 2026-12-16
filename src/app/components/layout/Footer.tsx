@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import { fashionNav } from "../../data/lotusFashionAI";
 import {
   Mail,
   Phone,
@@ -18,7 +19,7 @@ export function Footer() {
       <style>{`
         @media (min-width: 1024px) {
           .footer-grid {
-            grid-template-columns: 1fr 0.65fr 0.85fr 2fr 1.5fr;
+            grid-template-columns: 1fr 0.65fr 0.9fr 1fr 1.6fr 1.4fr;
           }
         }
         @media (min-width: 640px) and (max-width: 1023px) {
@@ -161,6 +162,11 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-4 font-semibold">AI Products</h3>
+            <ul className="space-y-2.5 text-sm">{fashionNav.map((item) => <li key={item.href}><Link href={item.href} className="text-gray-300 transition-colors hover:text-[#1ABC9C]">{item.name}</Link></li>)}</ul>
           </div>
 
           {/* Col 4 — Contact Info */}
